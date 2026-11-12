@@ -28,7 +28,7 @@ export const appNavigation: AppNavigationCategory[] = [
       {
         label: 'Beranda',
         icon: House,
-        href: app.home(),
+        href: app.dashboard(),
       },
     ],
   },
@@ -57,7 +57,7 @@ export const mobileAppNavigation: AppNavigationCategory = {
     {
       label: 'Beranda',
       icon: House,
-      href: app.home(),
+      href: app.dashboard(),
     },
     {
       label: 'Profil',

@@ -78,7 +78,7 @@ test('valid token resets password, revokes old sessions, and authenticates a fre
         ->post('/password/reset', passwordResetPayload($user, $token));
 
     $response
-        ->assertRedirect(route('app.home'))
+        ->assertRedirect(route('app.dashboard'))
         ->assertSessionHas('success', 'Password berhasil direset!')
         ->assertSessionHas(Auth::getName(), $user->id);
     $this->assertAuthenticatedAs($user);

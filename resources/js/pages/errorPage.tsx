@@ -77,7 +77,7 @@ const ErrorPage: InertiaPageWithLayout<ErrorPageProps> = ({
                                     onClick={() =>
                                         router.visit(
                                             isLoggedIn
-                                                ? app.home.url()
+                                                ? app.dashboard.url()
                                                 : home.url(),
                                         )
                                     }
@@ -129,7 +129,7 @@ const ErrorPage: InertiaPageWithLayout<ErrorPageProps> = ({
                                 onClick={() =>
                                     router.visit(
                                         isLoggedIn
-                                            ? app.home.url()
+                                            ? app.dashboard.url()
                                             : home.url(),
                                     )
                                 }

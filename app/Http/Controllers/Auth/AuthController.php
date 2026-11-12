@@ -75,7 +75,7 @@ class AuthController extends Controller
             return redirect()->signedRoute('verification.notice', ['user' => $user->id]);
         }
 
-        return redirect()->intended(route('app.home'));
+        return redirect()->intended(route('app.dashboard'));
     }
 
     public function showVerificationNotice(User $user)
@@ -91,7 +91,7 @@ class AuthController extends Controller
     {
         if ($user->hasVerifiedEmail()) {
             if (Auth::check()) {
-                return redirect()->route('app.home')->with('success', 'Email kamu sudah diverifikasi.');
+                return redirect()->route('app.dashboard')->with('success', 'Email kamu sudah diverifikasi.');
             } else {
                 return redirect()->route('login')->with('success', 'Email kamu sudah diverifikasi. Silakan login.');
             }
@@ -101,7 +101,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        // return redirect()->route('app.home')->with('success', 'Email terverifikasi!');
+        // return redirect()->route('app.dashboard')->with('success', 'Email terverifikasi!');
         // nah we dont log the user and just ask them to relog
         return redirect()->route('login')->with('success', 'Email terverifikasi! Silakan login untuk melanjutkan.');
     }

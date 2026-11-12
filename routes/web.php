@@ -3,7 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -35,7 +35,7 @@ Route::middleware(['auth', 'verified'])
     ->prefix('app')
     ->name('app.')
     ->group(function () {
-        Route::get('/', [HomeController::class, 'index'])->name('home');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/user', [AppController::class, 'user'])->name('user');
 
         Route::get('/profile', [ProfileController::class, 'index'])->name('profile');

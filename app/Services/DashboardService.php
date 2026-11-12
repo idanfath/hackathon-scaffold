@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 
-class HomeService
+class DashboardService
 {
     /**
      * @return array<string, mixed>

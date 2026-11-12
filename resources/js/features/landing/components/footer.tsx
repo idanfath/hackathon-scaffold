@@ -106,7 +106,7 @@ function Footer({
                   />
                 </Link>
                 <Link
-                  href={app.home.url()}
+                  href={app.dashboard.url()}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-white"
                 >
                   Buka Aplikasi{' '}

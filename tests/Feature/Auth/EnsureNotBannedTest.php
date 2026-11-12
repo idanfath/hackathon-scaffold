@@ -10,7 +10,7 @@ test('active user can access authenticated route', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
-        ->get(route('app.home'))
+        ->get(route('app.dashboard'))
         ->assertOk();
 });
 
@@ -18,7 +18,7 @@ test('banned user accessing app route receives 403 error page with custom messag
     $user = User::factory()->banned()->create();
 
     $this->actingAs($user)
-        ->get(route('app.home'))
+        ->get(route('app.dashboard'))
         ->assertForbidden()
         ->assertInertia(fn (Assert $page) => $page
             ->component('errorPage')

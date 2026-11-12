@@ -10,10 +10,10 @@ test('authenticated user can view clean dashboard', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
-        ->get(route('app.home'))
+        ->get(route('app.dashboard'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('app/home')
-            ->where('home.account_state', 'active')
-            ->where('home.viewer_name', $user->name));
+            ->component('app/dashboard')
+            ->where('dashboard.account_state', 'active')
+            ->where('dashboard.viewer_name', $user->name));
 });
