@@ -7,6 +7,7 @@ export type User = {
     avatar?: string | null;
     avatar_url?: string | null;
     email_verified_at: string | null;
+    terms_accepted_at?: string | null;
     role: UserRole;
     date_of_birth?: string | null;
     is_banned?: boolean;

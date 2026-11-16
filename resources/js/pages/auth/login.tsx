@@ -7,6 +7,7 @@ import AuthLayout from '@/layout/AuthLayout';
 import asset from '@/lib/assets';
 import { sentenceCase } from '@/lib/utils';
 import { register } from '@/routes';
+import auth from '@/routes/auth';
 import login from '@/routes/login';
 import password from '@/routes/password';
 
@@ -68,7 +69,7 @@ const Login = () => {
             type="button"
             variant="outline"
             className="mt-4 flex w-full items-center justify-center gap-2"
-            onClick={() => (window.location.href = '/auth/google/redirect')}
+            onClick={() => (window.location.href = auth.google.redirect.url())}
             mobileLarge
           >
             <img

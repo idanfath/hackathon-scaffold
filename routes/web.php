@@ -9,18 +9,24 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'home')->name('home');
+Route::inertia('/privacy-policy', 'legal/privacyPolicy')->name('legal.privacy');
+Route::inertia('/terms-of-service', 'legal/termsOfService')->name('legal.terms');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
     Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
     Route::get('/password/forgot', [AuthController::class, 'showForgotForm'])->name('password.forgot');
     Route::post('/password/forgot', [AuthController::class, 'submitForgot'])->name('password.forgot.submit')->middleware('throttle:2,1');
     Route::get('/password/reset/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
     Route::post('/password/reset', [AuthController::class, 'submitReset'])->name('password.reset.submit')->middleware('throttle:3,1');
     Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');
+    Route::post('/auth/google/register', [AuthController::class, 'redirectToGoogleFromRegister'])->middleware('throttle:10,1')->name('auth.google.register');
     Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+    Route::get('/auth/google/consent', [AuthController::class, 'showGoogleConsent'])->name('auth.google.consent');
+    Route::post('/auth/google/consent', [AuthController::class, 'completeGoogleConsent'])->middleware('throttle:10,1')->name('auth.google.consent.submit');
+    Route::post('/auth/google/consent/cancel', [AuthController::class, 'cancelGoogleConsent'])->name('auth.google.consent.cancel');
 });
 
 Route::get('/email/verify/{user}', [AuthController::class, 'verify'])->middleware(['signed', 'throttle:2,1'])->name('verification.verify');

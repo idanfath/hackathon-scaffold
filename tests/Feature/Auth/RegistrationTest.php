@@ -11,26 +11,84 @@ use Laravel\Socialite\Two\User as SocialiteUser;
 
 uses(RefreshDatabase::class);
 
-test('normal signup creates user and dispatches verification email', function () {
+test('normal signup requires accepting terms with indonesian validation message', function (mixed $termsValue) {
     Queue::fake();
 
-    $response = $this->post('/register', [
+    $payload = [
         'name' => 'John Doe',
         'email' => 'john@example.com',
         'password' => 'Password123!',
         'password_confirmation' => 'Password123!',
+    ];
+
+    if ($termsValue !== '__omit__') {
+        $payload['terms'] = $termsValue;
+    }
+
+    $response = $this->from(route('register'))->post(route('register.submit'), $payload);
+
+    $response->assertRedirect(route('register'))
+        ->assertSessionHasErrors([
+            'terms' => 'Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi.',
+        ])
+        ->assertSessionHas('error', 'Daftar gagal. Periksa kembali data Anda.');
+
+    expect(User::where('email', 'john@example.com')->exists())->toBeFalse();
+    $this->assertGuest();
+    Queue::assertNothingPushed();
+})->with([
+    'missing' => '__omit__',
+    'false' => false,
+    'zero' => '0',
+]);
+
+test('normal signup normalizes mixed-case email, persists terms_accepted_at, regenerates session, and dispatches verification email', function () {
+    Queue::fake();
+
+    $initialSessionId = $this->app['session']->getId();
+
+    $response = $this->post(route('register.submit'), [
+        'name' => 'John Doe',
+        'email' => '  John.Doe@Example.COM  ',
+        'password' => 'Password123!',
+        'password_confirmation' => 'Password123!',
+        'terms' => true,
     ]);
 
     $response->assertRedirect();
 
-    $user = User::where('email', 'john@example.com')->first();
-    expect($user)->not->toBeNull();
-    expect($user->hasVerifiedEmail())->toBeFalse();
+    $user = User::where('email', 'john.doe@example.com')->first();
+    expect($user)->not->toBeNull()
+        ->and($user->terms_accepted_at)->not->toBeNull()
+        ->and($user->hasVerifiedEmail())->toBeFalse()
+        ->and(session()->getId())->not->toBe($initialSessionId);
 
-    Queue::assertPushed(SendMailJob::class);
+    $this->assertAuthenticatedAs($user);
+
+    Queue::assertPushed(SendMailJob::class, fn (SendMailJob $job): bool => $job->to === 'john.doe@example.com');
 });
 
-test('new google signup creates user and skips email verification', function () {
+test('normal signup rejects duplicate email case-insensitively', function () {
+    Queue::fake();
+    User::factory()->create(['email' => 'john@example.com']);
+
+    $response = $this->from(route('register'))->post(route('register.submit'), [
+        'name' => 'John Clone',
+        'email' => 'JOHN@Example.COM',
+        'password' => 'Password123!',
+        'password_confirmation' => 'Password123!',
+        'terms' => true,
+    ]);
+
+    $response->assertRedirect(route('register'))
+        ->assertSessionHasErrors('email');
+
+    expect(User::count())->toBe(1);
+    $this->assertGuest();
+    Queue::assertNothingPushed();
+});
+
+test('new google signup from register consent creates user, persists terms_accepted_at, and skips email verification', function () {
     Queue::fake();
 
     $abstractUser = Mockery::mock(SocialiteUser::class);
@@ -40,18 +98,23 @@ test('new google signup creates user and skips email verification', function () 
     $abstractUser->shouldReceive('getAvatar')->andReturn(null);
 
     $provider = Mockery::mock(Provider::class);
+    $provider->shouldReceive('redirect')->andReturn(redirect('https://accounts.google.com/o/oauth2/auth'));
     $provider->shouldReceive('user')->andReturn($abstractUser);
 
     Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
 
-    $response = $this->get('/auth/google/callback');
+    $this->post(route('auth.google.register'), ['terms' => true])->assertRedirect();
+
+    $response = $this->get(route('auth.google.callback'));
     $response->assertRedirect();
 
     $user = User::where('email', 'googleuser@gmail.com')->first();
-    expect($user)->not->toBeNull();
-    expect($user->google_id)->toBe('google-12345');
-    expect($user->hasVerifiedEmail())->toBeTrue();
+    expect($user)->not->toBeNull()
+        ->and($user->google_id)->toBe('google-12345')
+        ->and($user->hasVerifiedEmail())->toBeTrue()
+        ->and($user->terms_accepted_at)->not->toBeNull();
 
+    $this->assertAuthenticatedAs($user);
     Queue::assertNotPushed(SendMailJob::class);
 });
 
@@ -75,7 +138,7 @@ test('returning google login authenticates user without creating new notificatio
 
     Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
 
-    $response = $this->get('/auth/google/callback');
+    $response = $this->get(route('auth.google.callback'));
     $response->assertRedirect();
 
     $this->assertAuthenticatedAs($existingUser);
