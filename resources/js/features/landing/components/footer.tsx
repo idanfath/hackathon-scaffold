@@ -7,7 +7,7 @@ import { Container } from '@/components/layout/container';
 import { cn, sentenceCase } from '@/lib/utils';
 import { login, logout, register } from '@/routes';
 import app from '@/routes/app';
-import { FooterColumn, FooterProps } from '../types';
+import type { FooterColumn, FooterProps } from '../types';
 
 
 

@@ -28,7 +28,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
         <SidebarProvider className="flex min-h-svh flex-col">
           <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-4">
             <SidebarTrigger className="hidden md:inline-flex" />
-            <Logo aria-label={`${appName}, ${title || 'Logo'}`} size='medium' variant='brand' />
+            <Logo aria-label={`${appName}, ${title || 'Logo'}`} size='medium' />
             {title && (
               <h1 className="hidden text-sm font-semibold text-foreground select-none md:block">
                 {title}
