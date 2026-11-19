@@ -11,7 +11,9 @@ const defaultPreferences: NotificationToastPreferences = {
 };
 
 function normalizeCategory(category?: string): NotificationCategoryValue {
-  return NotificationCategory.System;
+  return category !== undefined && category in defaultPreferences
+    ? (category as NotificationCategoryValue)
+    : NotificationCategory.System;
 }
 
 export function getNotificationToastPreferences(): NotificationToastPreferences {

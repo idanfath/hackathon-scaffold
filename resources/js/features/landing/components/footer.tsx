@@ -25,7 +25,6 @@ const defaultColumns: FooterColumn[] = [
     title: 'Bantuan',
     links: [
       { label: 'Pertanyaan umum', href: '#faq' },
-      { label: 'Hubungi kami', href: '#contact' },
     ],
   },
 ];

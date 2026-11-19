@@ -1,3 +1,5 @@
+import type { Auth } from '@/types/auth';
+
 export type InboxMessage = {
   id: number;
   title: string;
@@ -27,8 +29,7 @@ export type PaginatedInbox = {
   total: number;
 };
 
-export type AuthProps = {
-  user?: { id: number } | null;
+export type AuthProps = Auth & {
   unread_notifications_count?: number;
 };
 
@@ -38,7 +39,7 @@ export type NotificationPageProps = {
     search?: string | null;
     category?: string | null;
   };
-  auth?: AuthProps;
+  auth: AuthProps;
 };
 
 export function asNotificationPageProps(props: unknown): NotificationPageProps {
