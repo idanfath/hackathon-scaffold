@@ -58,3 +58,7 @@ Route::middleware(['auth', 'verified'])
             ->middleware('throttle:6,1')
             ->name('account.password');
     });
+
+// Unknown URLs still go through the web middleware (session, auth), so the
+// 404 page knows who is signed in.
+Route::fallback(fn () => abort(404));
