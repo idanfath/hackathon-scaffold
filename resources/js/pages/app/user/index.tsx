@@ -10,15 +10,14 @@ import {
 import type { ReactNode } from 'react';
 import { AppPage, AppPageCard } from '@/components/layout/app-page';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { useConfirm } from '@/hooks/use-confirm';
 import AppLayout from '@/layout/AppLayout';
 import { formatDate } from '@/lib/date';
 import { logout } from '@/routes';
 import app from '@/routes/app';
-import { getUserRoleLabel } from '@/types/enum';
 import type { Auth } from '@/types/auth';
+import { getUserRoleLabel } from '@/types/enum';
 
 const appName = import.meta.env.VITE_APP_NAME;
 

@@ -10,9 +10,11 @@ export const AVATAR_PALETTE: readonly [string, string][] = [
 export function hashName(name: string): number {
   let h = 2166136261;
   const encoded = new TextEncoder().encode(name);
+
   for (let i = 0; i < encoded.length; i++) {
     h = Math.imul(h ^ encoded[i], 16777619) >>> 0;
   }
+
   return h;
 }
 

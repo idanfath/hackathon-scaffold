@@ -10,6 +10,7 @@ createInertiaApp({
     const pages = import.meta.glob('./pages/**/*.tsx'); // lazy: one chunk per page
     const page: any = await pages[`./pages/${name}.tsx`]();
     page.default.layout ??= (page: ReactNode) => <Layout>{page}</Layout>;
+
     return page;
   },
 });

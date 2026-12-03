@@ -2,7 +2,7 @@ import { House, Settings, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 import app from '@/routes/app';
-import { UserRole } from '@/types';
+import type { UserRole } from '@/types';
 import type { RouteDefinition } from '@/wayfinder';
 
 export type AppNavigationItem = {

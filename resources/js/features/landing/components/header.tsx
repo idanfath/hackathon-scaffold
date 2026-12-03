@@ -1,10 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowUpRight, LogIn, LogOut, Mail } from 'lucide-react';
+import { ArrowUpRight, LogOut } from 'lucide-react';
 
 import { Logo } from '@/components/brand/logo';
 import { Container } from '@/components/layout/container';
 import { cn } from '@/lib/utils';
-import { home, login, logout, register } from '@/routes';
+import { login, logout, register } from '@/routes';
 
 const links: { name: string, href: string }[] = [
   {
@@ -28,6 +28,7 @@ function Header({
 }) {
   const { auth } = usePage().props;
   const user = auth?.user;
+
   return (
     <header className={cn('bg-foreground text-background', className)}>
       <Container className="py-4 sm:py-6 justify-between items-center flex">
