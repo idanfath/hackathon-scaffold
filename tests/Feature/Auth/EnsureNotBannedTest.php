@@ -80,6 +80,7 @@ test('404 on an unknown url still knows the signed-in user', function () {
         ->assertNotFound()
         // the session cookie proves the web middleware ran (via Route::fallback)
         ->assertCookie(config('session.cookie'))
+        ->assertHeader('Cache-Control', 'no-store, private')
         ->assertInertia(fn (Assert $page) => $page
             ->component('errorPage')
             ->where('auth.user.id', $user->id)
