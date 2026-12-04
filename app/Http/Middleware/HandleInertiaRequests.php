@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'sidebarOpen' => $request->cookie('sidebar_state') !== 'false',
             'auth' => [
                 'user' => $request->user(),
                 'unread_notifications_count' => $request->user()

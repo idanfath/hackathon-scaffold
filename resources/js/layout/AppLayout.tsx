@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 import { Logo } from '@/components/brand/logo';
@@ -20,12 +20,13 @@ const appName = import.meta.env.VITE_APP_NAME;
 
 export default function AppLayout({ title, children }: AppLayoutProps) {
   useRealtimeNotifications();
+  const { sidebarOpen } = usePage().props;
 
   return (
     <Layout>
       {title && <Head title={title} />}
       <TooltipProvider>
-        <SidebarProvider className="flex min-h-svh flex-col">
+        <SidebarProvider defaultOpen={sidebarOpen} className="flex min-h-svh flex-col">
           <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-4">
             <SidebarTrigger className="hidden md:inline-flex" />
             <Logo aria-label={`${appName}, ${title || 'Logo'}`} size='medium' />

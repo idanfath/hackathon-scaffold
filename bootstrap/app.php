@@ -20,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        // Written by the sidebar in the browser; read on the server so SSR renders it collapsed or open.
+        $middleware->encryptCookies(except: ['sidebar_state']);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,
